@@ -5,16 +5,24 @@ spring:
   application:
     name: event-manager
 
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+
   datasource:
-    url: jdbc:postgresql://localhost:5432/event_manager
+    url: jdbc:postgresql://localhost:5432/postgres
     username: postgres
-    password: postgres
+    password: Lol31025lol
+    driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
       ddl-auto: validate
     open-in-view: false
     show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
 
   liquibase:
     enabled: true
