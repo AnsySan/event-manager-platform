@@ -23,12 +23,7 @@ public class LocationController {
 
     @GetMapping
     public ResponseEntity<List<LocationRequest>> getAllLocations() {
-        List<LocationRequest> locations = locationService.getAllLocation()
-                .stream()
-                .map(locationMapper::toDto)
-                .toList();;
-
-        return ResponseEntity.ok(locations);
+        return ResponseEntity.ok(locationService.getAllLocations());
     }
 
     @PostMapping

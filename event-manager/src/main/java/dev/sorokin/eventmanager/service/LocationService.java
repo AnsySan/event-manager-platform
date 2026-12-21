@@ -1,6 +1,7 @@
 package dev.sorokin.eventmanager.service;
 
 import dev.sorokin.eventmanager.domain.LocationDomain;
+import dev.sorokin.eventmanager.dto.LocationRequest;
 import dev.sorokin.eventmanager.entity.Location;
 import dev.sorokin.eventmanager.exception.ResourceNotFoundException;
 import dev.sorokin.eventmanager.mapper.LocationMapper;
@@ -13,15 +14,14 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-@Transactional(readOnly = true)
 public class LocationService {
 
     private final LocationMapper locationMapper;
 
     private final LocationRepository locationRepository;
 
-    public List<LocationDomain> getAllLocation(){
-        return locationRepository.findAll().stream().map(locationMapper::toDomain).toList();
+    public List<LocationRequest> getAllLocations(){
+        return locationRepository.findAll().stream().map(locationMapper::toDomain).map(locationMapper::toDto).toList();
     }
 
     @Transactional
